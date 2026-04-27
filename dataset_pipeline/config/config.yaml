@@ -1,0 +1,60 @@
+# GitHub API Configuration
+github:
+  token: "${GITHUB_TOKEN}"  # Load from .env for security
+  api_url: "https://api.github.com"
+  rate_limit_buffer: 100  # Stop when this many requests remain
+
+# Target Language Settings (v1: Java only)
+languages:
+  java:
+    enabled: true
+    extensions:
+      - .java
+    exclude_paths:
+      - "src/test/"
+      - "test/"
+      - "tests/"
+      - "*/test/*"      # Now quoted to prevent YAML interpretation
+    bug_keywords:
+      - fix
+      - bug
+      - patch
+      - resolve
+      - correct
+      - error
+      - issue
+    min_commit_size: 10     # Minimum lines changed (avoid trivial commits)
+    max_commit_size: 500    # Maximum lines changed (avoid refactors)
+
+# Repository Discovery Filters
+repo_filters:
+  language: Java
+  min_stars: 50
+  max_size_kb: 50000        # 50MB max (avoid monorepos)
+  min_commits: 100
+  pushed_after: "2023-01-01"
+  has_issues: true
+  exclude_forks: true
+  exclude_archived: true
+
+# Storage Configuration
+storage:
+  database_path: "dataset_pipeline/data/metadata.db"
+  pairs_dir: "dataset_pipeline/data/pairs"
+  temp_clone_dir: "dataset_pipeline/data/temp_repos"
+  max_disk_usage_gb: 15     # Stop if disk usage exceeds this
+
+# Extraction Settings
+extraction:
+  shallow_clone: true
+  clone_depth: 50           # Last 50 commits only
+  parallel_workers: 2       # Conservative for 16GB RAM
+  batch_size: 10            # Process 10 repos before checkpoint
+  checkpoint_interval: 50   # Save progress every 50 repos
+
+# Logging
+logging:
+  level: INFO               # DEBUG, INFO, WARNING, ERROR
+  console_output: true
+  file_output: true
+  log_file: "dataset_pipeline/logs/pipeline.log"

@@ -1,0 +1,14 @@
+============================================================
+DATASET SUMMARY STATISTICS
+============================================================
+
+Total Pairs: 5192
+Unique Repositories: 279
+Avg Lines Changed: 8.61171032357473
+Median Lines Changed: 4.0
+Min Lines Changed: 2
+Max Lines Changed: 99
+Avg Buggy Code Length: 196.981124807396
+Avg Fixed Code Length: 257.9847842835131
+Avg Repository Stars: 8217.20430107527
+Date Range: 2013-06-29T15:54:43+09:00 to 2026-01-15T10:58:35+08:00

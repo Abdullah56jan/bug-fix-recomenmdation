@@ -1,0 +1,45 @@
+============================================================
+BUG-FIX DATASET QUALITY REPORT
+============================================================
+
+Total Pairs: 6321
+Unique Repositories: 280
+
+DUPLICATES:
+  exact_duplicates: 1138
+  exact_duplicate_pct: 18.003480461952222
+  multi_fix_files: 1225
+
+CODE STATISTICS:
+  avg_buggy_lines: 3.85
+  avg_fixed_lines: 5.14
+  median_lines_changed: 4.00
+
+BUG PATTERNS:
+  null_check_added: 411
+  exception_handling_added: 243
+  operator_changed: 78
+  condition_changed: 833
+  return_changed: 788
+  variable_renamed: 0
+
+COMMIT MESSAGE KEYWORDS:
+  npe: 76
+  exception: 183
+  resource_leak: 136
+  logic_error: 251
+  concurrency: 95
+  performance: 96
+  crash: 72
+  memory: 39
+
+QUALITY ISSUES:
+  empty_buggy: 0
+  empty_fixed: 0
+  whitespace_only: 334
+  very_large: 42
+  non_java: 0
+
+RECOMMENDATION:
+  Filter 376 low-quality pairs
+  Resulting clean dataset: 5945 pairs

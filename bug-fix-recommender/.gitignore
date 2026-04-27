@@ -1,0 +1,26 @@
+# Environment
+venv/
+.env
+
+# Data (don't commit large files)
+dataset_pipeline/data/
+dataset_pipeline/logs/
+*.db
+*.parquet
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
